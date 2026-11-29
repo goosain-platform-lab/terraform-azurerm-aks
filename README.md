@@ -22,8 +22,8 @@ Terraform module for a **private, secretless AKS cluster** with GitOps. It runs 
 - **CI quality gates:**
   - `terraform validate` and tflint;
   - kustomize build piped into kubeconform (strict, against Kubernetes and CRD schemas);
-  - Checkov for Terraform and Kubernetes;
   - actions pinned to commit SHAs.
+- **Security gate:** CodeQL (workflows), Trivy (Terraform and the Kubernetes manifests) and dependency review on every pull request: one that introduces a high or critical finding can't merge, and only `main` deploys.
 
 **Status:** validated in CI; not deployed, to avoid running costs.
 
