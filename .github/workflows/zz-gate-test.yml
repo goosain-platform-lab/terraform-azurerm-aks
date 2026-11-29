@@ -1,14 +1,16 @@
 # THROWAWAY TEST of the security gate's detection. Never merge.
-# A script injection CodeQL should rate critical. Workflows on the issues
-# event run only from the default branch, so this never runs from here.
+# A script injection in a privileged workflow, which CodeQL rates critical.
+# pull_request_target runs workflows from the base branch only, and this
+# file isn't on main, so it never runs.
 name: zz-gate-test
 on:
-  issues:
+  pull_request_target:
     types: [opened]
 permissions:
   contents: read
+  pull-requests: write
 jobs:
   echo-title:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "New issue: ${{ github.event.issue.title }}"
+      - run: echo "New pull request: ${{ github.event.pull_request.title }}"
