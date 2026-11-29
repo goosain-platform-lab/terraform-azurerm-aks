@@ -1,0 +1,14 @@
+# THROWAWAY TEST of the security gate's detection. Never merge.
+# A script injection CodeQL should rate critical. Workflows on the issues
+# event run only from the default branch, so this never runs from here.
+name: zz-gate-test
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: read
+jobs:
+  echo-title:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "New issue: ${{ github.event.issue.title }}"
